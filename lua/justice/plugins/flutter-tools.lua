@@ -115,8 +115,8 @@ return {
 			vim.keymap.set(
 				"n",
 				"<leader>dw",
-				":FlutterRun --web-port 3000 -d chrome<cr>",
-				{ desc = "Run on web (port 3000)", silent = true }
+				":FlutterRun --web-port 3000 -d web-server<cr>",
+				{ desc = "Run on web server (port 3000, open in browser)", silent = true }
 			)
 
 			-- Check if pubspec.yaml exists in the current directory

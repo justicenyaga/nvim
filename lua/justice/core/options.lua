@@ -112,3 +112,8 @@ opt.conceallevel = 1
 -- undo
 vim.opt.undodir = vim.fn.expand("~/.undodir")
 vim.opt.undofile = true
+
+-- ui2: experimental redesign of messages and cmdline
+if not vim.g.vscode then
+	require("vim._core.ui2").enable({})
+end

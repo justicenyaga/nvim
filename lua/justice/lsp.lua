@@ -28,7 +28,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 local severity = vim.diagnostic.severity
 vim.diagnostic.config({
 	float = { border = "rounded" },
-	virtual_text = true,
+	virtual_text = false,
 	-- virtual_lines = { current_line = true },
 	signs = {
 		text = {

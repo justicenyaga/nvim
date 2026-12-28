@@ -21,18 +21,14 @@ return {
 		{
 			"]x",
 			function()
-				local trouble = require("trouble")
-				trouble.next({ focus = false, new = false })
-				trouble.jump_only({ focus = false, new = false })
+				require("trouble").next({ skip_groups = true, jump = true, focus = false })
 			end,
 			desc = "Go to next item on trouble list",
 		},
 		{
 			"[x",
 			function()
-				local trouble = require("trouble")
-				trouble.prev({ focus = false, new = false })
-				trouble.jump_only({ focus = false, new = false })
+				require("trouble").prev({ skip_groups = true, jump = true, focus = false })
 			end,
 			desc = "Go to prev item on trouble list",
 		},

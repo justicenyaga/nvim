@@ -89,7 +89,6 @@ return {
 						color = { fg = "#12b9fd" },
 						cond = flutter_tools_available,
 					},
-					{ "kulala" },
 					{
 						lazy_status.updates,
 						cond = lazy_status.has_updates,

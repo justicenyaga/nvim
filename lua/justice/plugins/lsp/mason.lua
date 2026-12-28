@@ -19,7 +19,7 @@ return {
 				"tailwindcss",
 				"ts_ls",
 			},
-			automatic_installation = true,
+			automatic_enable = true,
 		},
 		dependencies = {
 			{

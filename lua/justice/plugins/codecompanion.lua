@@ -17,23 +17,23 @@ return {
 				chat = { adapter = "claude_code" },
 			},
 			adapters = {
-				http = {
-					opts = { show_defaults = false },
-				},
-				acp = {
-					claude_code = function()
-						return require("codecompanion.adapters").extend("claude_code", {
-							env = {
-								CLAUDE_CODE_OAUTH_TOKEN = "CLAUDE_CODE_OAUTH_TOKEN",
+				gemini = function()
+					return require("codecompanion.adapters").extend("gemini", {
+						env = { api_key = "GEMINI_API_KEY" },
+					})
+				end,
+				claude_code = function()
+					return require("codecompanion.adapters").extend("claude_code", {
+						env = {
+							CLAUDE_CODE_OAUTH_TOKEN = "CLAUDE_CODE_OAUTH_TOKEN",
+						},
+						defaults = {
+							session_config_options = {
+								-- model = "sonnet",
 							},
-							defaults = {
-								session_config_options = {
-									-- model = "sonnet",
-								},
-							},
-						})
-					end,
-				},
+						},
+					})
+				end,
 			},
 			opts = { log_level = "DEBUG" },
 			extensions = {
@@ -42,7 +42,18 @@ return {
 					opts = {
 						auto_save = true,
 						expiration_days = 180,
-						auto_generate_title = false,
+						picker_keymaps = {
+							rename = { n = "r", i = "<M-r>" },
+							delete = { n = "d", i = "<M-d>" },
+							duplicate = { n = "<M-y>", i = "<M-y>" },
+							toggle_scope = { n = "p", i = "<M-p>" },
+						},
+						title_generation_opts = {
+							adapter = "gemini",
+							model = "gemini-3.5-flash-lite",
+							refresh_every_n_prompts = 3,
+							max_refreshes = 3,
+						},
 					},
 				},
 			},

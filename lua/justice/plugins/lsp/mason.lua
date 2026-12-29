@@ -17,7 +17,7 @@ return {
 				"rust_analyzer",
 				"svelte",
 				"tailwindcss",
-				"ts_ls",
+				"tsc",
 			},
 			automatic_enable = true,
 		},
